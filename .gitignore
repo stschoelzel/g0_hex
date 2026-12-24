@@ -1,0 +1,28 @@
+# Typst working folder
+typst/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+.obsidian/
+*.swp
+*~
+
+# Slicer output
+*.gcode
+*.gcode.3mf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Temporary files
+*.tmp
+*.bak
+tmp/
