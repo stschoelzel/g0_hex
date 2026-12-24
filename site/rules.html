@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>g0 Hex Race rulebook</title>
+<meta name="theme-color" content="#14101C">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.bar{display:flex;align-items:center;gap:20px;padding:18px var(--pad)}
+.bar img{width:150px}
+.bar a:last-child{margin-left:auto}.bar a:first-child{display:block}
+.book{display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);gap:clamp(18px,3vw,48px);padding:0 var(--pad) 90px}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:34px 0}
+.toc ul{list-style:none;margin:0;padding:0}.toc li{border-top:1px solid var(--ink)}
+.toc a{display:block;padding:.55em 0;text-decoration:none;font:400 16px/1.25 var(--hud)}
+.toc a:hover{background:var(--mint)}
+.text{padding-top:30px;max-width:820px}
+.text h1{font-size:clamp(25px,3vw,44px);border-top:6px solid var(--ink);padding-top:18px;margin:84px 0 26px}
+.text h2{font-size:clamp(20px,1.8vw,27px);border-top:3px solid var(--ink);padding-top:12px;margin:52px 0 16px}
+.text h3{font-size:19px;margin:34px 0 10px}
+.text h1,.text h2,.text h3{scroll-margin-top:12px}
+.text hr{display:none}.text li{margin:.3em 0;max-width:60ch}.text ul,.text ol{padding-left:1.4em;margin:0 0 1.1em}
+.t{overflow-x:auto;margin:18px 0 26px}
+table{border-collapse:collapse;width:100%;border-bottom:3px solid var(--ink)}
+th{background:var(--ink);color:var(--mint);font:400 17px/1.25 var(--hud);text-align:left}
+th,td{padding:.55em .8em;vertical-align:top}td{border-bottom:1px solid var(--ink)}
+blockquote{margin:26px 0;border:2px solid var(--ink);background:#fff;padding:0 18px 4px}
+blockquote .kind{background:var(--ink);color:#fff;margin:0 -18px 14px;padding:7px 18px;font:400 17px/1.25 var(--hud);max-width:none}
+blockquote.narrative{border:0;border-left:5px solid var(--pink);background:none}
+blockquote.narrative .kind{display:none}
+blockquote.playtest{background:var(--mint)}blockquote.playtest .kind{color:var(--mint)}
+.text img{margin:20px 0}.flow img{max-width:min(100%,520px)}
+@media (max-width:860px){.book{grid-template-columns:1fr;gap:0}.toc{position:static;max-height:none;padding-bottom:0}}
+@media print{.bar a:last-child,.toc{display:none}.book{display:block;padding:0}body{font-size:10.5pt;background:#fff}blockquote,.t,img{break-inside:avoid}}
+</style>
+</head>
+<body class="on-light">
+<header class="ink bar"><a href="index.html"><img src="assets/logo-null.svg" alt="g0, say g null. Home" width="210" height="153"></a><a href="index.html">Home</a></header>
+<div class="book">
+<nav class="toc" aria-label="Parts of the rulebook"><ul>
+<li><a href="#how-to-read-this-book">HOW TO READ THIS BOOK</a></li>
+<li><a href="#part-1-the-game">PART 1: THE GAME</a></li>
+<li><a href="#part-2-components-and-setup">PART 2: COMPONENTS AND SETUP</a></li>
+<li><a href="#part-3-the-round">PART 3: THE ROUND</a></li>
+<li><a href="#part-4-the-step">PART 4: THE STEP</a></li>
+<li><a href="#part-5-gforce-blackout-and-dead-stick">PART 5: GFORCE, BLACKOUT AND DEAD STICK</a></li>
+<li><a href="#part-6-the-track">PART 6: THE TRACK</a></li>
+<li><a href="#part-7-the-finish">PART 7: THE FINISH</a></li>
+<li><a href="#part-8-action-cards">PART 8: ACTION CARDS</a></li>
+<li><a href="#part-9-boosters">PART 9: BOOSTERS</a></li>
+<li><a href="#part-10-open-points-for-the-playtest">PART 10: OPEN POINTS FOR THE PLAYTEST</a></li>
+<li><a href="#quick-reference">QUICK REFERENCE</a></li>
+</ul></nav>
+<main class="text">
+<p><strong>An anti-gravity racing board game for 2 to 6 players.</strong> A <a href="https://madsomeness.de">madsomeness</a> game.</p>
+<hr />
+<h2 id="the-world-did-not-end-there-was-no-money-to-be-made-in-the-end">THE WORLD DID NOT END; THERE WAS NO MONEY TO BE MADE IN THE END</h2>
+<p><em>What happened instead is that the corps outlived the states, the states outlived the idea of states, and then nothing really changed except the letterhead. The Few run the enclaves. The enclaves run the infrastructure. The infrastructure runs on debt, and the debt runs on the rest.</em></p>
+<p><em>For the few, it worked out. Arcologies with vertical gardens and clean water and a real sky over real earth with real plants. Post-scarcity pockets, well-managed, carefully photographed for the feeds. Proof that the system works.</em></p>
+<p><em>For the rest: the sprawl, the hubs, the artificial dirt. High-tech, low-life. The sky above the blocks is the colour of a feed that has nothing to broadcast. Neural implants run on subscription models. Your air filter is a brand name. Your body is a liability you have not finished paying off.</em></p>
+<p><em>Into this, somebody invented the Null Point Tech: zero gravity.</em></p>
+<p><em>The Boards saw what the Colosseum did for Rome and updated the formula. The g0 league is clean, beautiful, and Null-Frames are carefully regulated; a pure sport where the best pilots from any hub push the limits of physics in machines that cost more than most districts do. Broadcast simultaneously to every screen in every timezone. The commentators are excellent. The crashes are spectacular. The drama is delightful.</em></p>
+<p><em>Nobody is supposed to die in g0. The insurance premiums alone guarantee the Boards pay attention. That said, blacking out at 1000 km/h with a wall in front of you is not a fun experience, and the waivers pilots sign before their first qualifying lap would take a corporate lawyer three days to read. But a cockpit painted red, perfectly lit; that is what really pulls the numbers.</em></p>
+<p><em>The tracks are everywhere. Some float above the wastelands. Suspended circuits, kilometres of engineered tarmac hanging in the air above the places the Boards decided were not worth fixing. The rest watches from below. The feeds make it beautiful. Sometimes the race is in your backyard; someone could get hit. The feeds make it beautiful.</em></p>
+<p><em>The pilots know what they are. They know what the crowds are for. Some of them mind.</em></p>
+<p><em>Most of them fly anyway, because the alternative is the sprawl, and they are very, very good at this.</em></p>
+<p><em>Speed is the one thing that does not care who owns it.</em></p>
+<blockquote class="design">
+<p class="kind">Design note</p>
+<p>g0 Hex Race is a complete board game. You need no other rulebook. It has no dice rolls, no weapons and no damage. It has speed, curves, gForce and collisions.</p>
+<p>You build the line that you fly, one tile at a time. All pilots see each tile, and all pilots react.</p>
+</blockquote>
+<hr />
+<h1 id="how-to-read-this-book">HOW TO READ THIS BOOK</h1>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;">The game and its words</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;">Components and setup</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3</strong></td>
+<td style="text-align: left;">The round</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4</strong></td>
+<td style="text-align: left;">The step</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5</strong></td>
+<td style="text-align: left;">gForce, Blackout and Dead Stick</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6</strong></td>
+<td style="text-align: left;">The track</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>7</strong></td>
+<td style="text-align: left;">The finish</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>8</strong></td>
+<td style="text-align: left;">Action Cards</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>9</strong></td>
+<td style="text-align: left;">Boosters</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>10</strong></td>
+<td style="text-align: left;">Open points for the playtest</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>Quick Reference</strong> is at the end.</p>
+<p>The rules text uses the principles of ASD-STE100 Simplified Technical English. One word has one meaning. Text in <em>italics</em> is story text. It is not a rule.</p>
+<hr />
+<h1 id="part-1-the-game">PART 1: THE GAME</h1>
+<h2 id="your-goal">YOUR GOAL</h2>
+<p>You are the pilot of a Null-Frame. Be in front when the race ends.</p>
+<p>You do not know how long the race is. The track comes from a deck of cards, and the finish is one of these cards. When the finish comes, there is one last round.</p>
+<h2 id="the-game-in-one-minute">THE GAME IN ONE MINUTE</h2>
+<ol>
+<li>All pilots secretly select a speed, their Vector. The Vector is the number of steps in this round.</li>
+<li>The pilots make their steps in turns, one step at a time. The leader is first.</li>
+<li>In each step, lay a tile. Then put your frame on it.</li>
+<li>If there is a tile below, compare the lines. The same line is a <strong>Follow</strong>. A different line is a <strong>Cross</strong>.</li>
+<li>Curves and Crosses give you G. From 7 G to 9 G, you have a <strong>Greyout</strong>. Above 9 G, you have a <strong>Blackout</strong>.</li>
+</ol>
+<h2 id="words">WORDS</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Word</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Hex</strong></td>
+<td style="text-align: left;">One hexagon of the track.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cluster</strong></td>
+<td style="text-align: left;">A plate with 19 hexes: one center hex and two rings around it.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Section</strong></td>
+<td style="text-align: left;">One part of the track. It has two to four clusters. Big sections have more. A Section Card shows its shape.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rear section</strong></td>
+<td style="text-align: left;">The section on the table that is nearest to the start.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Front section</strong></td>
+<td style="text-align: left;">The section on the table that is nearest to the finish.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Frame</strong></td>
+<td style="text-align: left;">Your Null-Frame. It fills one hex. It is always on top of a stack.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nose</strong></td>
+<td style="text-align: left;">The front of a frame. It always points to one side of the hex.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Next hex</strong></td>
+<td style="text-align: left;">The hex in front of your nose.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tile</strong></td>
+<td style="text-align: left;">A hexagon in your color. It shows a straight or a curve.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Line</strong></td>
+<td style="text-align: left;">The band on a tile. It connects two sides of the hex.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Start tile</strong></td>
+<td style="text-align: left;">A hexagon in your color with the silhouette of a Null-Frame. It shows where you started this round. It has no line.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stack</strong></td>
+<td style="text-align: left;">All tiles in one hex. A start tile is a tile. A stack has a maximum of three tiles.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Height</strong></td>
+<td style="text-align: left;">The position of a tile in a stack: Low, Mid or High.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vector</strong></td>
+<td style="text-align: left;">Your speed, from V1 to V6.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vector die</strong></td>
+<td style="text-align: left;">A six-sided die in your color. It shows your Vector.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Counter</strong></td>
+<td style="text-align: left;">A second six-sided die. It shows how many steps you have left.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G die</strong></td>
+<td style="text-align: left;">A ten-sided die. It shows your G. The side 0 is 0 G.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step</strong></td>
+<td style="text-align: left;">One tile and one move of your frame.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G</strong></td>
+<td style="text-align: left;">gForce, the load on your pilot. Your limit is 9 G.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Greyout</strong></td>
+<td style="text-align: left;">The range from 7 G to 9 G. You cannot increase your Vector.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Blackout</strong></td>
+<td style="text-align: left;">You have more than 9 G. You are now a Dead Stick.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dead Stick</strong></td>
+<td style="text-align: left;">A frame that no pilot steers. It flies straight ahead and bounces.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Null Field</strong></td>
+<td style="text-align: left;">The field that a Null-Frame flies on. It stays in each tile of that frame until the end of the round.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Event</strong></td>
+<td style="text-align: left;">A token on the track: Boost, Drag, Charge Pad or Wall.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ride</strong></td>
+<td style="text-align: left;">The Null Field of a different frame throws you forward. This step does not use your counter. You get a Ride from a Cross.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Coast</strong></td>
+<td style="text-align: left;">A round with your drive off. You fly only straight. At the end, your G is 0 and your Vector is 1 lower.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Collision</strong></td>
+<td style="text-align: left;">A Push. It is a collision for the two pilots.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Slipstream</strong></td>
+<td style="text-align: left;">One step in which you fly past the frame in your next hex. You must have had a Ride in this round.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Red Mist</strong></td>
+<td style="text-align: left;">One last push at V6. After it, you have no control until the race ends.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Leader</strong></td>
+<td style="text-align: left;">The pilot in first position.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rival</strong></td>
+<td style="text-align: left;">A different pilot.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="part-2-components-and-setup">PART 2: COMPONENTS AND SETUP</h1>
+<h2 id="components">COMPONENTS</h2>
+<p><strong>For each pilot, in one color:</strong></p>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Quantity</th>
+<th style="text-align: left;">Component</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Frame</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Start tile</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Straight tiles</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Curve tiles</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Vector die (six sides)</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Counter (six sides, in a different color)</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">G die (ten sides, 0 to 9)</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Order marker with two different sides</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For all pilots:</strong></p>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Quantity</th>
+<th style="text-align: left;">Component</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;">Clusters</td>
+</tr>
+<tr>
+<td style="text-align: center;">25</td>
+<td style="text-align: left;">Section Cards: 23 usual sections and 2 big sections</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">FINISH IN SIGHT card</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">FINISH card</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Sponsor Action Cards</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Unbranded Action Cards</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">Event tokens: three Boost, three Drag and three Charge Pad</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">Wall tokens</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Order track with six positions</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Two clusters with tiles, start tiles, frames and Walls" src="assets/set-19.webp" /></p>
+<p><strong>How to stack.</strong> The foot of a tile goes into the rim of the tile below it. A frame has the same foot, but it has no rim. Thus a frame is always on top.</p>
+<p><strong>Dice.</strong> You never roll the dice. They only show numbers.</p>
+<p><strong>Cards.</strong> Print the Section Cards, FINISH IN SIGHT and FINISH from the <a href="assets/track-deck.pdf">track deck</a>: three A4 sheets with 27 cards of 63 x 88 mm. Print them on two sides.</p>
+<p><strong>Curves.</strong> A curve turns 60 degrees. Rotate the same tile to go left or right.</p>
+<h2 id="setup">SETUP</h2>
+<ol>
+<li>Build the start section. Refer to Part 6.</li>
+<li>Prepare the deck. Refer to <em>The deck</em>.</li>
+<li>Turn the first card. Build this section at the exit of the start section.</li>
+<li>Turn the second card. Put it face up next to the deck. This card is the <strong>preview</strong>.</li>
+<li>Give each pilot the components of one color.</li>
+<li>Shuffle the order markers. Put them on the order track. This is the race order.</li>
+<li>Put the frames on the grid in race order. Grid position 1 is for the leader. Point each nose to the exit of the section.</li>
+<li>Set each Vector die to 1 and each G die to 0.</li>
+<li>Give the Action Cards to the pilots. Refer to Part 8.</li>
+</ol>
+<h3 id="the-deck">The deck</h3>
+<p>The deck is your track.</p>
+<ol>
+<li>Put the FINISH card and the FINISH IN SIGHT card to one side.</li>
+<li>Shuffle all other Section Cards. Make five stacks of approximately the same size, face down.</li>
+<li>Take one stack. Shuffle the FINISH card into it.</li>
+<li>Put the FINISH IN SIGHT card on top of this stack.</li>
+<li>Put a second stack on top.</li>
+<li>Put the other three stacks back in the box. Do not look at them.</li>
+</ol>
+<p>After the FINISH IN SIGHT card comes, each new card can be the finish.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Race</th>
+<th style="text-align: left;">Stacks</th>
+<th style="text-align: center;">Approximate rounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Short</strong></td>
+<td style="text-align: left;">Make eight stacks. Use two.</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Usual</strong></td>
+<td style="text-align: left;">Make five stacks. Use two.</td>
+<td style="text-align: center;">19</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Long</strong></td>
+<td style="text-align: left;">Make five stacks. Use three: put two on top of the FINISH IN SIGHT card.</td>
+<td style="text-align: center;">29</td>
+</tr>
+</tbody>
+</table></div>
+<p>The approximate rounds come from a simulation with four pilots.</p>
+<blockquote class="design">
+<p class="kind">Design note</p>
+<p><strong>Your first race.</strong> Do not use Action Cards, Red Mist and the events Boost, Drag and Charge Pad. Add them in the second race.</p>
+</blockquote>
+<hr />
+<h1 id="part-3-the-round">PART 3: THE ROUND</h1>
+<p>Each round has four phases.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Phase</th>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>ORDER</strong></td>
+<td style="text-align: left;">Set the race order. Put down the start tiles.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>VECTOR</strong></td>
+<td style="text-align: left;">Select your speed in secret.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: left;"><strong>FLY</strong></td>
+<td style="text-align: left;">Make your steps in turns.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: left;"><strong>CLEAR</strong></td>
+<td style="text-align: left;">Remove the tiles. Change the section if necessary.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="phase-1-order">PHASE 1: ORDER</h2>
+<ol>
+<li>Count the shortest way from each frame to the exit of the front section. The pilot with the fewest hexes is the leader.</li>
+<li>If two pilots are equal, keep their order from the last round.</li>
+<li>Set the order markers. This order does not change until the next round.</li>
+<li>Each pilot puts their start tile below their frame.</li>
+</ol>
+<h2 id="phase-2-vector">PHASE 2: VECTOR</h2>
+<ol>
+<li>Set your counter to your new Vector. Hide it with your hand.</li>
+<li>When all pilots are ready, show the counters at the same time.</li>
+<li>Compare your new Vector with your Vector die:</li>
+</ol>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">New Vector</th>
+<th style="text-align: left;">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1 higher</td>
+<td style="text-align: left;">No G. You cannot do this from 7 G to 9 G.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Equal</td>
+<td style="text-align: left;">No G</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lower</td>
+<td style="text-align: left;">1 G for each level</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4">
+<li>Set your Vector die to the new Vector.</li>
+<li>In race order, each pilot can say "Coast". Refer to <em>Coast</em> in Part 5.</li>
+</ol>
+<p>Your Vector can increase by a maximum of 1 in each round. It can decrease by as many levels as you want. A Dead Stick does not select a Vector. Refer to Part 5.</p>
+<p><strong>Rolling start.</strong> Do this only in the first round, after you show the counters. Each pilot in position 3 or behind turns their counter up by 1. The Vector die does not change.</p>
+<blockquote class="example">
+<p class="kind">Example</p>
+<p>Your Vector was V5. You select V2. This is three levels lower. You get 3 G.</p>
+</blockquote>
+<!-- -->
+
+<blockquote class="narrative">
+<p class="kind">Narrative note</p>
+<p><em>Thrust off. The frame keeps going. That is the problem.</em></p>
+</blockquote>
+<h2 id="phase-3-fly">PHASE 3: FLY</h2>
+<ol>
+<li>The leader makes one step. Then each other pilot makes one step, in race order.</li>
+<li>Start again with the leader.</li>
+<li>If your counter shows no more steps, you are done for this round.</li>
+<li>Continue until all pilots are done.</li>
+</ol>
+<p>You must use all your steps. You cannot stop because you want to.</p>
+<p>When your last step is used, put your counter next to your cards. This shows that you are done.</p>
+<h2 id="phase-4-clear">PHASE 4: CLEAR</h2>
+<ol>
+<li>Remove all tiles and start tiles from the track. The frames stay in their hexes.</li>
+<li>If this was the last round, the race ends. Refer to Part 7.</li>
+<li>A Dead Stick can recover. Refer to Part 5.</li>
+<li>Examine if a section change is necessary. Refer to Part 6.</li>
+</ol>
+<hr />
+<h1 id="part-4-the-step">PART 4: THE STEP</h1>
+<h2 id="the-four-actions-of-a-step">THE FOUR ACTIONS OF A STEP</h2>
+<ol>
+<li><strong>Lay a tile</strong> on your next hex. One end of its line must touch the side that you came from. The other end is your exit.</li>
+<li><strong>Put your frame on it.</strong> Point the nose to the exit.</li>
+<li><strong>Compare.</strong> Look at the tile directly below your tile. Get G from the table.</li>
+<li><strong>Count.</strong> Turn your counter down by 1. If you did a Ride, do not turn it.</li>
+</ol>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Directly below your tile</th>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">G</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">No tile</td>
+<td style="text-align: left;"><strong>Clean</strong></td>
+<td style="text-align: left;">The cost of your curve</td>
+</tr>
+<tr>
+<td style="text-align: left;">A tile with the same line</td>
+<td style="text-align: left;"><strong>Follow</strong></td>
+<td style="text-align: left;">The cost of your curve, but a maximum of 1 G</td>
+</tr>
+<tr>
+<td style="text-align: left;">A tile with a different line</td>
+<td style="text-align: left;"><strong>Cross</strong></td>
+<td style="text-align: left;">The cost of your curve, plus the height cost</td>
+</tr>
+<tr>
+<td style="text-align: left;">A start tile</td>
+<td style="text-align: left;"><strong>Cross</strong></td>
+<td style="text-align: left;">The cost of your curve, plus the height cost</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two lines are the same if they connect the same two sides of the hex.</p>
+<blockquote>
+<p><strong>Lay a tile. Put your frame on it. If there is a tile below, compare the lines: same line is a Follow, different line is a Cross.</strong></p>
+</blockquote>
+<h2 id="curves">CURVES</h2>
+<p>A straight costs no G. The cost of a curve is half of your Vector. Round down.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Vector</th>
+<th style="text-align: center;">V1</th>
+<th style="text-align: center;">V2</th>
+<th style="text-align: center;">V3</th>
+<th style="text-align: center;">V4</th>
+<th style="text-align: center;">V5</th>
+<th style="text-align: center;">V6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>G for one curve</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>You have only three curve tiles. If you have no tile of one type, use the other type.</p>
+<h2 id="height">HEIGHT</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Your tile is</th>
+<th style="text-align: left;">Height</th>
+<th style="text-align: center;">Height cost of a Cross</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">The first tile in the hex</td>
+<td style="text-align: left;"><strong>Low</strong></td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;">The second tile</td>
+<td style="text-align: left;"><strong>Mid</strong></td>
+<td style="text-align: center;">1 G</td>
+</tr>
+<tr>
+<td style="text-align: left;">The third tile</td>
+<td style="text-align: left;"><strong>High</strong></td>
+<td style="text-align: center;">2 G</td>
+</tr>
+</tbody>
+</table></div>
+<p>A stack with three tiles is full. You cannot lay a fourth tile.</p>
+<h2 id="ride">RIDE</h2>
+<p>Each Null-Frame flies on its <strong>Null Field</strong>. The field stays in the tiles of the frame until the end of the round.</p>
+<ul>
+<li><strong>Follow:</strong> your frame flies along the field. The field holds you in the curve, thus the curve costs a maximum of 1 G. You get no Ride.</li>
+<li><strong>Cross:</strong> your frame cuts through the field. The two fields push against each other. This gives you more G, but it throws you forward. This is a <strong>Ride</strong>.</li>
+</ul>
+<p>When you get a Ride, do not turn your counter down for this step. You can get a maximum of two Rides in each round. If you do a third Cross, you get the G but no Ride.</p>
+<p>The extra step from a Boost is not a Ride. It does not count for this limit. If you do a Cross on a Boost, you get the Ride and the extra step.</p>
+<p>Thus a pilot at V6 can make a maximum of eight steps with Rides, plus the steps from Boosts.</p>
+<blockquote class="narrative">
+<p class="kind">Narrative note</p>
+<p><em>A Null-Frame does not fly on air. The Null Point core folds gravity into a field, and the hull sits on the fold. The fold takes a few seconds to close. Cut across one that is still open and the two fields go out of phase; the difference has to go somewhere, and it goes into your back. The engineers call it a transverse phase discharge. The pilots call it riding. The Boards call it an unapproved manoeuvre and show it in slow motion.</em></p>
+</blockquote>
+<h2 id="a-frame-in-your-next-hex">A FRAME IN YOUR NEXT HEX</h2>
+<p>If a frame is in your next hex, select one: Push or Slipstream.</p>
+<h3 id="push">Push</h3>
+<ol>
+<li>Move that frame one hex. Use the direction in which you move.</li>
+<li>The nose of the pushed frame does not rotate.</li>
+<li>You and the pushed pilot each get 1 G. A Dead Stick gets no G.</li>
+<li>Do your step as usual on the hex that is now empty.</li>
+</ol>
+<p><strong>Displacement.</strong> If the frame cannot go straight, it goes diagonally forward. This occurs if the hex behind it has a frame or a Wall, or is not on the track. Turn the direction one side to the left or to the right. You select the side. The new hex must be on the track and must have no frame and no Wall.</p>
+<p>If all three hexes are not possible, you cannot push. Then your next hex is blocked, unless you can do a Slipstream.</p>
+<p>The pushed pilot continues from the new hex. The pushed pilot does not lay a tile for this move. A pushed frame can go on a full stack.</p>
+<h3 id="slipstream">Slipstream</h3>
+<p>If you had a Ride in this round, your core has a small extra charge. You can use it to fly past the frame in front of you. This is a Slipstream. It is one step.</p>
+<p>You can do a Slipstream if all of these are true:</p>
+<ul>
+<li>You had a minimum of one Ride in this round.</li>
+<li>A frame is in your next hex.</li>
+<li>The hex directly behind that frame, in your direction, is on the track.</li>
+<li>That hex has no frame, no Wall and no full stack.</li>
+</ul>
+<ol>
+<li>Get 1 G.</li>
+<li>Lay your tile on the hex behind the rival. Do not lay a tile on the rival's hex.</li>
+<li>Put your frame on your tile. Compare and count as usual.</li>
+</ol>
+<p>The rival does not move and gets no G. You go two hexes forward with one step.</p>
+<blockquote class="narrative">
+<p class="kind">Narrative note</p>
+<p><em>Behind every Null-Frame there is a null wake, a pocket where the field has already collapsed. A core that is still charged from a Ride falls into it. Sit in it, let it pull you, and leave it at the last moment.</em></p>
+</blockquote>
+<h2 id="blocked">BLOCKED</h2>
+<p>Your next hex is blocked if one of these is true:</p>
+<ul>
+<li>It is not on the track.</li>
+<li>It has a Wall.</li>
+<li>It has a full stack.</li>
+<li>It has a frame that you cannot push and that you cannot pass with a Slipstream.</li>
+</ul>
+<p>If your next hex is blocked, do a <strong>Swerve</strong>:</p>
+<ol>
+<li>Rotate your frame one side to the left or to the right.</li>
+<li>Get the G for one curve.</li>
+<li>Do your step in the new direction.</li>
+</ol>
+<p>You can do one Swerve in each step. You can do a Swerve only if your next hex is blocked.</p>
+<p>If all these hexes are blocked, you are <strong>Stuck</strong>:</p>
+<ol>
+<li>Get 1 G for each step on your counter.</li>
+<li>Rotate your frame. You select the side.</li>
+<li>You are done for this round.</li>
+</ol>
+<blockquote class="example">
+<p class="kind">Example</p>
+<p>Your Vector is V3 and you have 2 G. Your counter shows 3.</p>
+<p><strong>Step 1.</strong> You lay a straight on an empty hex. Your counter shows 2.</p>
+<p><strong>Step 2.</strong> You lay a curve on the start tile of a rival. This is a Cross at Mid. The curve costs 1 G and the height costs 1 G. You have 4 G. You get a Ride, thus your counter stays at 2.</p>
+<p><strong>Step 3.</strong> You lay a straight. Your counter shows 1.</p>
+<p><strong>Step 4.</strong> You lay a second straight in a row. Remove 1 G. You have 3 G. Your counter is empty. You made four steps at V3.</p>
+</blockquote>
+<hr />
+<h1 id="part-5-gforce-blackout-and-dead-stick">PART 5: GFORCE, BLACKOUT AND DEAD STICK</h1>
+<h2 id="how-to-remove-g">HOW TO REMOVE G</h2>
+<p><strong>Clean air.</strong> When you lay two straight tiles in a row, remove 1 G immediately. Then start to count again. Four straight tiles in a row remove 2 G.</p>
+<p>A curve or a Swerve stops the count. The count starts new in each round. You cannot go below 0 G.</p>
+<p><strong>Coast.</strong> Switch off your drive and let the frame fly. Refer to <em>Coast</em>.</p>
+<h2 id="coast">COAST</h2>
+<p>You can say "Coast" in Phase 2, after all counters are shown. Do it in race order. You can do it only if your new Vector is not higher than your old Vector. A Dead Stick cannot do it.</p>
+<p>Put your three curve tiles face down in front of you. This shows all pilots that you do a Coast. You are now locked in:</p>
+<ul>
+<li>Use only straight tiles.</li>
+<li>You cannot do a Slipstream. If a frame is in your next hex, push it.</li>
+<li>You get and remove G as usual. You can get Rides. You can have a Blackout.</li>
+</ul>
+<p><strong>If you complete the Coast:</strong> at the end of the round, set your G die to 0. Then turn your Vector die down by 1. The minimum is V1. This decrease costs no G.</p>
+<p>You cannot stop a Coast because you want to.</p>
+<p><strong>If a frame pushes you,</strong> you select where your frame goes: straight, or diagonally forward to the left or to the right. The usual limits for the new hex apply.</p>
+<p><strong>After each collision,</strong> when you push or when a frame pushes you, get your 1 G. Then compare your G with your Vector:</p>
+<ul>
+<li>Your G is <strong>equal to or lower than</strong> your Vector: your frame is stable. The Coast continues.</li>
+<li>Your G is <strong>higher than</strong> your Vector: the Coast stops.</li>
+</ul>
+<p>The Coast also stops if your next hex is blocked, if you have a Blackout, or if you do not make all your steps.</p>
+<p><strong>If the Coast stops:</strong> take your curve tiles back. You can steer again immediately, also in the same step. Your G does not go to 0. At the end of the round, your Vector goes down by 1, because your drive was off. This does not apply to a Dead Stick.</p>
+<blockquote class="example">
+<p class="kind">Example</p>
+<p>You are at V5 with 3 G. You select V5 and say "Coast". A rival pushes you. You select the left side and get 1 G. You have 4 G. This is not higher than V5, thus the Coast continues. At the end of the round, you have 0 G and V4.</p>
+<p>With 5 G before the push, you have 6 G after it. This is higher than V5. The Coast stops. At the end of the round, you have 6 G and V4.</p>
+</blockquote>
+<!-- -->
+
+<blockquote class="design">
+<p class="kind">Design note</p>
+<p>All pilots know the line of a pilot who does a Coast. Thus they can go into it. A pilot who is fast and has few G is difficult to stop. A pilot who is slow and has many G needs the Coast most and loses it most easily. In a simulation, a pilot who did a Coast all the time at V3 or lower won almost no races.</p>
+</blockquote>
+<!-- -->
+
+<blockquote class="narrative">
+<p class="kind">Narrative note</p>
+<p><em>Drive off. The core bleeds its charge into the track and the cockpit goes quiet. For a few seconds you are the calmest object on the feed, and everybody knows exactly where you will be.</em></p>
+</blockquote>
+<h2 id="the-three-ranges">THE THREE RANGES</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: center;">G</th>
+<th style="text-align: left;">Range</th>
+<th style="text-align: left;">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0 to 6</td>
+<td style="text-align: left;"><strong>Clear</strong></td>
+<td style="text-align: left;">No effect</td>
+</tr>
+<tr>
+<td style="text-align: center;">7 to 9</td>
+<td style="text-align: left;"><strong>Greyout</strong></td>
+<td style="text-align: left;">You cannot increase your Vector in Phase 2.</td>
+</tr>
+<tr>
+<td style="text-align: center;">More than 9</td>
+<td style="text-align: left;"><strong>Blackout</strong></td>
+<td style="text-align: left;">You are a Dead Stick.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Examine your G for a Greyout only in Phase 2. All other rules stay the same in a Greyout.</p>
+<blockquote class="narrative">
+<p class="kind">Narrative note</p>
+<p><em>Six is where most bodies stop. Pilots have a suit, a technique and a contract. Together that is worth three more.</em></p>
+</blockquote>
+<h2 id="blackout">BLACKOUT</h2>
+<p>Your limit is 9 G. If you have more than 9 G, you have a Blackout immediately. Put your G die away. A pilot with no G die is a Dead Stick.</p>
+<h2 id="dead-stick">DEAD STICK</h2>
+<p>A Dead Stick flies with no control. You are a Dead Stick until the end of the <strong>next</strong> round.</p>
+<p><strong>In the round of the Blackout:</strong> make the steps that remain on your counter.</p>
+<p><strong>In the next round:</strong> do not select a Vector. Set your counter to 2.</p>
+<p>These rules apply to a Dead Stick:</p>
+<ul>
+<li>Use only straight tiles. Put the nose straight ahead.</li>
+<li>You get no G, you remove no G and you get no Rides.</li>
+<li>You cannot use an Action Card.</li>
+<li>If a frame is in your next hex, push it. That pilot gets 1 G. You cannot do a Slipstream.</li>
+<li>If your next hex is blocked, you do not Swerve. Your frame bounces. Refer to <em>Bounce</em>.</li>
+<li>A Boost and a Drag have their usual effect. A Boost also turns your nose.</li>
+</ul>
+<p><strong>Recover.</strong> At the end of the next round, set your G die to 0 and put it back. Set your Vector die to 1. If your next hex is not on the track or has a Wall, rotate your frame. You select the side.</p>
+<h3 id="bounce">Bounce</h3>
+<p>If the next hex of a Dead Stick is blocked, the frame bounces off. The angle out is equal to the angle in.</p>
+<p>Look at the two hexes diagonally forward, to the left and to the right of the nose:</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Not blocked</th>
+<th style="text-align: left;">Turn the nose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Only the left hex</td>
+<td style="text-align: left;">Two sides to the left</td>
+</tr>
+<tr>
+<td style="text-align: left;">Only the right hex</td>
+<td style="text-align: left;">Two sides to the right</td>
+</tr>
+<tr>
+<td style="text-align: left;">The two hexes, or none</td>
+<td style="text-align: left;">Three sides: the frame flies back</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then make the step in the new direction. If that hex is also blocked, turn the nose back to the side that you came from and make the step there. If that is not possible, you are done for this round.</p>
+<p>A frame that you can push is not an obstacle. Push it.</p>
+<blockquote class="example">
+<p class="kind">Example</p>
+<p>You fly diagonally into the left edge of the track. Straight ahead and to the left there is no track. The hex to the right is free. You turn two sides to the right and fly away from the edge at the same angle.</p>
+</blockquote>
+<!-- -->
+
+<blockquote class="design">
+<p class="kind">Design note</p>
+<p>A Blackout sets your G to 0, but you lose almost all your speed. In a simulation, pilots who had a Blackout on purpose did not win more races.</p>
+</blockquote>
+<!-- -->
+
+<blockquote class="narrative">
+<p class="kind">Narrative note</p>
+<p><em>The frame continues on its last vector. Nobody told it to stop.</em></p>
+</blockquote>
+<h2 id="red-mist">RED MIST</h2>
+<p>Red Mist is the last thing that you do in a race. You remove the limiter and get one full push. After that, no one steers your frame until the race ends.</p>
+<p>All of these must be true:</p>
+<ul>
+<li>Your Vector is V6.</li>
+<li>Your counter is empty.</li>
+<li>You are not a Dead Stick.</li>
+</ul>
+<ol>
+<li>Say "Red Mist" when your counter becomes empty.</li>
+<li>Put your G die back in the box. You do not need it again in this race.</li>
+<li>Set your counter to 6. Make these six steps in your subsequent turns, straight ahead.</li>
+</ol>
+<p><strong>For the remainder of the race</strong>, you are a Dead Stick and you do not recover. In each subsequent round, set your counter to 5. Make these steps straight ahead. If your next hex is blocked, your frame bounces. Rivals can push it. If your frame gets a tow, point the nose away from the entry.</p>
+<p>You are still in the race. If your frame is the first across the finish line, or if it is nearest to the line at the end, you win.</p>
+<blockquote class="example">
+<p class="kind">Example</p>
+<p>It is the last round. You are at V6 with 9 G, and your counter is empty. The finish line is five hexes straight ahead of your nose. You say "Red Mist". If nothing is in your way, you are across the line in your fifth step.</p>
+</blockquote>
+<!-- -->
+
+<blockquote class="design">
+<p class="kind">Design note</p>
+<p>After you say "Red Mist", you cannot react. In the last round, the risk is your line: one Wall in the wrong hex sends you back. Before the last round, the risk is the race: your rivals steer, and you bounce. In a simulation with four pilots, pilots who did it early won 11% to 16% of the races. An equal share is 25%.</p>
+</blockquote>
+<!-- -->
+
+<blockquote class="narrative">
+<p class="kind">Narrative note</p>
+<p><em>The dampeners eat most of the load, and they eat a lot of power doing it. Red Mist sends all of that power to the drive. The frame goes from V6 to what would be V15, from just above Mach 1 to almost Mach 3, in a fifth of a second. That is 280 g with nothing in between. For that fifth of a second the pilot weighs twenty-two tonnes, and then there is no pilot, only a fine red mist on the inside of the canopy.</em></p>
+<p><em>Then the drive burns out and the frame coasts, faster than any living pilot has ever flown.</em></p>
+<p><em>The frame does not notice. It holds the last vector it was given, for a while. Above the speed of sound a Null Field needs a human hand to keep it in phase; nobody has built a machine that can do it, and many have tried. Without one, the field frays and the frame drops out of supersonic. Just below Mach 1 it is stable again, and there it stays: V5, no pilot, no brakes. It bounces off everything that does not move.</em></p>
+<p><em>Some have won like this. The Boards print those names in red. The merchandise sells very well.</em></p>
+</blockquote>
+<h2 id="the-numbers-behind-it">THE NUMBERS BEHIND IT</h2>
+<p>This section contains no rules. It tells you what occurs in the world while you lay tiles.</p>
+<p>One round is approximately <strong>six seconds</strong>. One hex is approximately 370 m. A usual race is over in less than two minutes.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Vector</th>
+<th style="text-align: center;">Speed</th>
+<th style="text-align: center;">Load in one curve</th>
+<th style="text-align: center;">What the dampeners let through</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>V1</strong></td>
+<td style="text-align: center;">220 km/h</td>
+<td style="text-align: center;">1 g</td>
+<td style="text-align: center;">0.1 g</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V2</strong></td>
+<td style="text-align: center;">440 km/h</td>
+<td style="text-align: center;">4 g</td>
+<td style="text-align: center;">0.4 g</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V3</strong></td>
+<td style="text-align: center;">660 km/h</td>
+<td style="text-align: center;">10 g</td>
+<td style="text-align: center;">1.0 g</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V4</strong></td>
+<td style="text-align: center;">880 km/h</td>
+<td style="text-align: center;">17 g</td>
+<td style="text-align: center;">1.7 g</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V5</strong></td>
+<td style="text-align: center;">1100 km/h</td>
+<td style="text-align: center;">27 g</td>
+<td style="text-align: center;">2.7 g</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V6</strong></td>
+<td style="text-align: center;">1320 km/h, Mach 1.1</td>
+<td style="text-align: center;">39 g</td>
+<td style="text-align: center;">3.9 g</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Red Mist</strong></td>
+<td style="text-align: center;">3300 km/h, Mach 2.7</td>
+<td style="text-align: center;">280 g, straight ahead</td>
+<td style="text-align: center;">280 g</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="narrative">
+<p class="kind">Narrative note</p>
+<p><em>The inertial dampeners take nine tenths of every load. The last tenth is yours, and it adds up. The feeds show that number in the corner of the screen, next to the odds.</em></p>
+</blockquote>
+<hr />
+<h1 id="part-6-the-track">PART 6: THE TRACK</h1>
+<p>The track is never on the table as a whole. You see the section that you fly in, the section in front of it and one preview card.</p>
+<h2 id="how-to-build-a-section">HOW TO BUILD A SECTION</h2>
+<p>A Section Card shows the clusters from the entry to the exit. Put cluster 1 at the exit of the section before it. Then add the other clusters in sequence.</p>
+<p><img alt="Five cards of the track deck: Start, Needle, Left Hairpin, Arena and Finish in Sight" src="assets/cards-row.svg" /></p>
+<p>The table gives the same information. Each letter in the code gives the position of one more cluster:</p>
+<ul>
+<li><strong>S</strong>: go straight ahead from the last cluster.</li>
+<li><strong>L</strong>: go one cluster side to the left.</li>
+<li><strong>R</strong>: go one cluster side to the right.</li>
+<li><strong>LL</strong> or <strong>RR</strong>: go two cluster sides to the left or to the right. This is a sharp turn.</li>
+</ul>
+<p><strong>Variants.</strong> A card with the letter B has the same shape as the card with the same number. It has different events. The two cards can be in the same race.</p>
+<p>On cards 1 to 12 and on the FINISH card, the exit is straight ahead from the last cluster. Boost, Drag and Charge Pad are always in the center hex of a cluster.</p>
+<p><strong>Cross row.</strong> Five hexes make a row across the track, through the center hex of a cluster. Their names from left to right are L2, L1, C, R1 and R2. The table uses these names for the Walls. C is the center hex.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Card</th>
+<th style="text-align: left;">Name</th>
+<th style="text-align: center;">Clusters</th>
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">Events</th>
+<th style="text-align: left;">Walls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Start</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">S</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Runway</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">S</td>
+<td style="text-align: left;">Boost in 2</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">1B</td>
+<td style="text-align: left;">Runway</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">S</td>
+<td style="text-align: left;">Drag in 2</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Long Take</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">S S</td>
+<td style="text-align: left;">Drag in 2</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">2B</td>
+<td style="text-align: left;">Long Take</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">S S</td>
+<td style="text-align: left;">Boost in 1, Drag in 3</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Left Hook</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">L</td>
+<td style="text-align: left;">Charge Pad in 1</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">3B</td>
+<td style="text-align: left;">Left Hook</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">L</td>
+<td style="text-align: left;">Boost in 2</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Right Hook</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">R</td>
+<td style="text-align: left;">Charge Pad in 1</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">4B</td>
+<td style="text-align: left;">Right Hook</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">R</td>
+<td style="text-align: left;">Boost in 2</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Chicane</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">L R</td>
+<td style="text-align: left;">Boost in 3</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">5B</td>
+<td style="text-align: left;">Chicane</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">L R</td>
+<td style="text-align: left;">Drag in 2</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Switchback</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">R L</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Cluster 2: C</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Left Hairpin</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">S LL</td>
+<td style="text-align: left;">Charge Pad in 2</td>
+<td style="text-align: left;">Cluster 1: the three hexes that touch cluster 3</td>
+</tr>
+<tr>
+<td style="text-align: center;">7B</td>
+<td style="text-align: left;">Left Hairpin</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">S LL</td>
+<td style="text-align: left;">Boost in 3</td>
+<td style="text-align: left;">Cluster 1: the three hexes that touch cluster 3</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Right Hairpin</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">S RR</td>
+<td style="text-align: left;">Charge Pad in 2</td>
+<td style="text-align: left;">Cluster 1: the three hexes that touch cluster 3</td>
+</tr>
+<tr>
+<td style="text-align: center;">8B</td>
+<td style="text-align: left;">Right Hairpin</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">S RR</td>
+<td style="text-align: left;">Boost in 3</td>
+<td style="text-align: left;">Cluster 1: the three hexes that touch cluster 3</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">Needle</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">S S</td>
+<td style="text-align: left;">Boost in 2</td>
+<td style="text-align: left;">Cluster 2: L2 and R2</td>
+</tr>
+<tr>
+<td style="text-align: center;">9B</td>
+<td style="text-align: left;">Needle</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">S S</td>
+<td style="text-align: left;">Charge Pad in 2</td>
+<td style="text-align: left;">Cluster 2: L2 and R2</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">Twin Gate</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">S</td>
+<td style="text-align: left;">Charge Pad in 2</td>
+<td style="text-align: left;">Cluster 1: L2, C and R2</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;">Sweeper</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">S L</td>
+<td style="text-align: left;">Drag in 2, Boost in 3</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">11B</td>
+<td style="text-align: left;">Sweeper</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">S L</td>
+<td style="text-align: left;">Charge Pad in 2, Drag in 3</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;">Snake</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">L R R</td>
+<td style="text-align: left;">Boost in 2</td>
+<td style="text-align: left;">Cluster 3: L2 and L1</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;">Diamond</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">1-2-1</td>
+<td style="text-align: left;">Boost in 3, Charge Pad in 4</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">13B</td>
+<td style="text-align: left;">Diamond</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">1-2-1</td>
+<td style="text-align: left;">Charge Pad in 3, Drag in 4</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">FINISH</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">S</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">None</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Diamond.</strong> The clusters make the form 1-2-1. Cluster 2 is straight ahead from cluster 1. Cluster 3 is on the left between them, and cluster 4 is on the right between them. The exit is straight ahead from cluster 2.</p>
+<p>The numbers 1 to 6 on the start section are the grid.</p>
+<p>If a section does not fit on the track, build its mirror image. If you come to the edge of the table, move the full track with all frames.</p>
+<h3 id="big-sections">Big sections</h3>
+<p>Cards 14 and 15 are big sections. Shuffle them into the deck with the other cards. If you do not want them, put them back in the box before you make the stacks.</p>
+<p>A race has a maximum of one big section. If you turn the second one, put it away and turn the next card.</p>
+<p><strong>15 Roundabout.</strong> Six clusters make a ring. The center of the ring is empty. There are two paths from cluster 1 to cluster 4: clusters 2 and 3 on the left, or clusters 5 and 6 on the right. The two paths have the same number of clusters. The exit is on the far side of cluster 4, in the same direction as the entry. There is a Boost in 3 and a Charge Pad in 6.</p>
+<p><strong>14 Arena.</strong> Seven clusters. Clusters 1 to 6 make a ring around cluster 7. In cluster 7, put Walls on the center hex and on the six hexes around it. The entry is in cluster 1 (south). The exit is on the far side of cluster 4 (north). There is a Charge Pad in 3 and a Boost in 5. The Boost points to cluster 4.</p>
+<blockquote>
+<p><strong>Fly one time around the center, CW or CCW, before you leave.</strong></p>
+</blockquote>
+<p>CW is clockwise. CCW is counterclockwise.</p>
+<ol>
+<li>Your lap starts in cluster 1. Select a direction.</li>
+<li>Go through all six clusters of the ring in sequence. You can also use the outer hexes of cluster 7.</li>
+<li>When you come into cluster 1 again, your lap is complete. Turn over your order marker.</li>
+<li>Now fly to the exit. You can use the two directions.</li>
+<li>When you leave the Arena, turn your order marker back.</li>
+</ol>
+<p>These rules also apply in the Arena:</p>
+<ul>
+<li>Before your lap is complete, the exit is blocked for you. A rival cannot push you through it.</li>
+<li>If you change your direction before your lap is complete, your lap starts again.</li>
+<li><strong>Race order:</strong> a pilot with a complete lap is ahead of a pilot with no complete lap. If the two pilots have no complete lap, the pilot who went through more clusters of the ring is ahead. If this is equal, the pilot with fewer hexes to the next cluster is ahead.</li>
+<li><strong>Tow:</strong> a tow into the Arena puts you at the start of your lap. A tow out of the Arena is possible with no complete lap.</li>
+</ul>
+<blockquote class="design">
+<p class="kind">Design note</p>
+<p>Pilots can fly in opposite directions. Collisions will occur. In the Roundabout, select speed or less G.</p>
+</blockquote>
+<!-- -->
+
+<blockquote class="design">
+<p class="kind">Design note</p>
+<p><strong>Tighter track.</strong> The track is five hexes wide. Do you want more collisions? Agree before the race: when you build a section with no Walls, put Walls on L2 and R2 of its first cluster.</p>
+</blockquote>
+<h2 id="events">EVENTS</h2>
+<p>Put the tokens in their hexes when you build the section. A token has the same foot and rim as a tile, but it is not a tile. It does not count for the height. An event has an effect each time you move into its hex. A tile on the token does not stop the event.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Event</th>
+<th style="text-align: left;">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Boost</strong></td>
+<td style="text-align: left;">Turn your counter up by 1. The maximum is 6. Then the Boost turns your nose. Refer to <em>Boost</em>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Drag</strong></td>
+<td style="text-align: left;">Turn your counter down by 1 more.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Charge Pad</strong></td>
+<td style="text-align: left;">Remove 1 G.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Wall</strong></td>
+<td style="text-align: left;">The hex is blocked.</td>
+</tr>
+</tbody>
+</table></div>
+<p>First do the usual step. Then do the event. The Charge Pad has no effect on a Dead Stick.</p>
+<h3 id="boost">Boost</h3>
+<p>A Boost has a direction. When you build the section, point the arrow as the Section Card shows: usually to the next cluster, and in the last cluster to the exit.</p>
+<p>Compare your nose with the arrow:</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Your nose</th>
+<th style="text-align: left;">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Same direction as the arrow</td>
+<td style="text-align: left;">You get one more step.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Different direction</td>
+<td style="text-align: left;">You get one more step. Turn your nose <strong>one side</strong> in the direction of the arrow. This costs no G.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Directly against the arrow</td>
+<td style="text-align: left;">You get no step. For you, the Boost is a Drag. Your nose does not turn.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tile does not move. Only the nose turns. If you are in a Coast, continue in the new direction.</p>
+<blockquote class="example">
+<p class="kind">Example</p>
+<p>The arrow points to the exit. You fly onto the Boost diagonally, from the left side of the track. Your nose turns one side and now also points to the exit. You made the curve with no curve tile and no G.</p>
+</blockquote>
+<!-- -->
+
+<blockquote class="narrative">
+<p class="kind">Narrative note</p>
+<p><em>A Boost is a strip of field emitters, and it pushes in one direction only. It does not ask where you wanted to go.</em></p>
+</blockquote>
+<h2 id="optional-rule-power-ups">OPTIONAL RULE: POWER-UPS</h2>
+<blockquote class="playtest">
+<p class="kind">Playtest</p>
+<p>This rule is an idea. The way to put the Power-ups on the track is not final.</p>
+</blockquote>
+<p><strong>Preparation.</strong> Make a Power-up deck. Use a second set of the six sponsor Action Cards. Add one card for each special tile that your group has. Shuffle the deck and put it face down.</p>
+<p><strong>Put it on the track.</strong> After each section change, the last pilot puts one Power-up token on a hex of the front section. The hex must have no event and no Wall.</p>
+<p><strong>Get it.</strong> Each pilot who moves into the hex draws one card. The token stays on the track until you remove the section. Thus all pilots can use it, not only the first. A tile on the token does not stop the effect. A Dead Stick does not get a Power-up.</p>
+<p><strong>Use it.</strong></p>
+<ul>
+<li>An Action Card has its usual effect. The limit of one Action Card in each round applies.</li>
+<li>A special tile card lets you use this special tile one more time.</li>
+<li>You can hold a maximum of one Power-up card. If you draw a second card, keep one and discard the other.</li>
+<li>Discard a card after you use it. If the deck is empty, shuffle the discarded cards.</li>
+</ul>
+<h2 id="section-change">SECTION CHANGE</h2>
+<p>Usually there are two sections on the table: the rear section and the front section. A new section comes when the rear section is empty. The rear section becomes empty in two ways:</p>
+<ul>
+<li>All pilots fly out of it.</li>
+<li>A pilot reaches the end of the front section. Then the pilots in the rear section get a tow.</li>
+</ul>
+<p><strong>During the round.</strong> If a frame goes out of the front section, build the preview card immediately. Turn the next card. For the remainder of this round, three sections are on the table.</p>
+<p><strong>In Phase 4.</strong> Do these steps:</p>
+<ol>
+<li><strong>Tow.</strong> If three sections are on the table, tow all frames that are in the rear section. Refer to <em>Tow</em>.</li>
+<li><strong>Remove.</strong> If the rear section has no frame, remove it.</li>
+<li><strong>Build.</strong> If only one section is on the table, build the preview card at its exit. Turn the next card. This is the new preview.</li>
+</ol>
+<p>After you build the FINISH section, do not build more sections.</p>
+<p>If you do not have sufficient clusters, take clusters with no frame and no tile from the rear section.</p>
+<blockquote class="narrative">
+<p class="kind">Narrative note</p>
+<p><em>The feeds do not pay for empty track. If you are not in the picture, a drone brings you back into it.</em></p>
+</blockquote>
+<h3 id="tow">Tow</h3>
+<p>A tow moves a frame from the rear section into the subsequent section.</p>
+<ol>
+<li>Use the positions that the frames have now. Start with the last pilot. Then continue to the pilot in front of them, and so on.</li>
+<li>Put each frame on the empty hex that is nearest to the entry. Do not use a hex with a Wall.</li>
+<li>Each pilot selects the direction of the nose.</li>
+</ol>
+<p>The last pilot is nearest to the entry. Pilots who were farther ahead are farther into the section. Thus no pilot loses their position because there is no space.</p>
+<p>All other frames do not move. The leader keeps the full distance to the other pilots.</p>
+<p>A tow costs no G and does not change the Vector. A Dead Stick stays a Dead Stick.</p>
+<hr />
+<h1 id="part-7-the-finish">PART 7: THE FINISH</h1>
+<h2 id="finish-in-sight">FINISH IN SIGHT</h2>
+<p>When you turn the FINISH IN SIGHT card, tell all pilots. Put it next to the track. Turn the next card immediately. This card is the new preview.</p>
+<p>From now on, each new preview can be the FINISH card. In a usual race, there are zero to five more sections before the FINISH.</p>
+<h2 id="the-finish-section">THE FINISH SECTION</h2>
+<p>The FINISH card is also a section: two clusters straight ahead, with no events and no Walls. Build it as a usual section. Its exit is the finish line. No more sections come after it.</p>
+<h2 id="the-last-round">THE LAST ROUND</h2>
+<p>When a frame is in the FINISH section at the end of a round, the next round is the <strong>last round</strong>. Fly the last round as usual.</p>
+<ul>
+<li><strong>You go across the finish line.</strong> Remove your frame. The first pilot across the line wins. The second pilot across the line is second, and so on.</li>
+<li><strong>No pilot goes across the finish line.</strong> The frame that is nearest to the finish line wins.</li>
+</ul>
+<p>Pilots who went across the line are ahead of all other pilots. For the other pilots, count the hexes to the finish line. If two pilots are equal, the pilot who was ahead in the race order is ahead.</p>
+<p>If a pilot goes across the finish line before the last round, the current round becomes the last round.</p>
+<blockquote class="design">
+<p class="kind">Design note</p>
+<p>You do not know the length of the race. Thus it is always good to be in front. A pilot who waits for the last round can come too late.</p>
+</blockquote>
+<hr />
+<h1 id="part-8-action-cards">PART 8: ACTION CARDS</h1>
+<p>Each pilot has two Action Cards: one from a sponsor and one Unbranded card. Put them face up in front of you.</p>
+<ul>
+<li>You can use each card one time in each race.</li>
+<li>You can use a maximum of one card in each round.</li>
+<li>Use a card in your own turn, before or after your step, unless the card gives a different time.</li>
+<li>Turn the card face down after you use it.</li>
+</ul>
+<p><strong>Your sponsor.</strong> Before the race, shuffle the sponsor cards. Give one to each pilot at random.</p>
+<p><strong>Optional: sponsor draft.</strong> Put all sponsor cards face up. The pilot who is last in the race order selects first. Then continue to the leader.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Sponsor</th>
+<th style="text-align: left;">Business</th>
+<th style="text-align: left;">Action Card</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Asmus Sprenger SE</strong></td>
+<td style="text-align: left;">News and surveillance</td>
+<td style="text-align: left;">Use this card in Phase 2, before the counters are shown. Look at the counter of one rival. Then you can change your counter.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cheonha Group</strong></td>
+<td style="text-align: left;">All other things</td>
+<td style="text-align: left;">After your step, make one more step immediately. Turn your counter down as usual. You must have a step on your counter.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Placid 老二</strong></td>
+<td style="text-align: left;">Medicine</td>
+<td style="text-align: left;">Remove 3 G.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mektoub Assurances</strong></td>
+<td style="text-align: left;">Insurance</td>
+<td style="text-align: left;">You are done for this round. Get no G for the steps that remain.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sarab Energy</strong></td>
+<td style="text-align: left;">Energy</td>
+<td style="text-align: left;">Use this card when your counter is empty. Make one more step.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Haraka Freight</strong></td>
+<td style="text-align: left;">Logistics</td>
+<td style="text-align: left;">Use this card when you do a Cross. This Cross costs no G.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Unbranded</strong></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Remove 1 G.</td>
+</tr>
+</tbody>
+</table></div>
+<p>If a card removes G, use it before you go above your limit. You cannot use a card to cancel a Blackout.</p>
+<blockquote class="narrative">
+<p class="kind">Narrative note</p>
+<p><em>Asmus Sprenger SE, Berlin: it does not report the crash; it schedules it.</em></p>
+<p><em>Cheonha Group, Seoul: one heaven, one family, one payroll.</em></p>
+<p><em>Placid 老二, Shenzhen: it keeps the blood where the money is. You signed for it.</em></p>
+<p><em>Mektoub Assurances, Tunis, United Africa: it was written; in the small print.</em></p>
+<p><em>Sarab Energy, Riyadh: the city is a mirage. The power bill is real.</em></p>
+<p><em>Haraka Freight, Mombasa, United Africa: hurry has no blessing. It has a deadline.</em></p>
+</blockquote>
+<hr />
+<h1 id="part-9-boosters">PART 9: BOOSTERS</h1>
+<p>Boosters add special tiles and new actions. They are not part of your first race. Open one booster <strong>after</strong> a race. The pilot who was last opens it.</p>
+<p>Each booster has the same content for all pilots:</p>
+<ul>
+<li>one special tile in each color, or one new Action Card for each pilot</li>
+<li>one rules card</li>
+<li>two new Section Cards. Add them to the other Section Cards.</li>
+</ul>
+<p>These rules apply to all special tiles:</p>
+<ul>
+<li>All pilots have the same special tiles.</li>
+<li>You can use each special tile one time in each race. Lay it as your tile in a step.</li>
+<li>Use a maximum of three different special tiles in one race. Select them together before the race.</li>
+<li>The usual rules apply, unless the rules card gives a different rule.</li>
+</ul>
+<p>The file <code>boosters.md</code> contains the rules cards. Do not read it if you want a surprise.</p>
+<hr />
+<h1 id="part-10-open-points-for-the-playtest">PART 10: OPEN POINTS FOR THE PLAYTEST</h1>
+<blockquote class="playtest">
+<p class="kind">Playtest</p>
+<p>This is a playtest draft. The core rules were tuned mostly by goldfishing: solo test races, also as a simple computer simulation. Very few pilots have raced it at a table.</p>
+<p>The simulation did not include these rules:</p>
+<ul>
+<li>Action Cards</li>
+<li>Special tiles</li>
+<li>Power-ups</li>
+<li>The lap in the Arena</li>
+<li>Red Mist before the FINISH IN SIGHT card</li>
+<li>Pilots who change their plan because a rival does a Coast</li>
+</ul>
+</blockquote>
+<p>Find the answers to these questions:</p>
+<ol>
+<li>How long does one round take when each pilot makes one step at a time?</li>
+<li>Do two Rides make the pilots at the rear too strong?</li>
+<li>Is the tow too kind? Does a pilot stay behind on purpose?</li>
+<li>Do pilots use V5 and V6? In the simulation with four pilots, this was approximately 50% of all rounds.</li>
+<li>Is it easy to see the difference between Follow and Cross?</li>
+<li>Is the last round exciting? In the simulation with four pilots, a usual race had approximately 19 rounds.</li>
+<li>Is a race with two pilots interesting? Two pilots do not meet frequently. Try the tighter track.</li>
+<li>Is the start fair? With the Rolling start, each of four pilots won 20% to 30% of the races in the simulation. Position 3 was the best. With six pilots, each of the last two positions won only approximately 9%.</li>
+<li>Which way to put Power-ups on the track is the best?</li>
+<li>Do pilots fear the Greyout, or do they stay in it?</li>
+<li>Do pilots go into the line of a pilot who does a Coast, or do they let that pilot go?</li>
+<li>Is the Arena too long? A lap and the way to the exit need a minimum of approximately 27 steps.</li>
+</ol>
+<hr />
+<h1 id="quick-reference">QUICK REFERENCE</h1>
+<h2 id="the-round">THE ROUND</h2>
+<p class="flow"><img src="assets/flow-5ced49e3.svg" alt="Flow chart of one round. The text rules give the same information."></p>
+
+<h2 id="your-step">YOUR STEP</h2>
+<p class="flow"><img src="assets/flow-74c96be5.svg" alt="Flow chart of one step. The text rules give the same information."></p>
+
+<h2 id="when-you-get-or-remove-g">WHEN YOU GET OR REMOVE G</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Cause</th>
+<th style="text-align: center;">G</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Curve or Swerve at V1 / V2-3 / V4-5 / V6</td>
+<td style="text-align: center;">0 / +1 / +2 / +3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Follow</td>
+<td style="text-align: center;">Curve cost, maximum +1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cross at Mid / High</td>
+<td style="text-align: center;">Curve cost and +1 / +2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Push: each of the two pilots</td>
+<td style="text-align: center;">+1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Slipstream</td>
+<td style="text-align: center;">+1</td>
+</tr>
+<tr>
+<td style="text-align: left;">New Vector lower than before</td>
+<td style="text-align: center;">+1 for each level</td>
+</tr>
+<tr>
+<td style="text-align: left;">Stuck</td>
+<td style="text-align: center;">+1 for each step that remains</td>
+</tr>
+<tr>
+<td style="text-align: left;">Two straight tiles in a row</td>
+<td style="text-align: center;">-1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charge Pad</td>
+<td style="text-align: center;">-1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Coast, completed</td>
+<td style="text-align: center;">Set to 0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="events_1">EVENTS</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Event</th>
+<th style="text-align: left;">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Boost</td>
+<td style="text-align: left;">+1 step. The nose turns one side toward the arrow, with no G. Against the arrow: a Drag.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Drag</td>
+<td style="text-align: left;">-1 step</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charge Pad</td>
+<td style="text-align: left;">-1 G</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wall</td>
+<td style="text-align: left;">Blocked</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="limits">LIMITS</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Vector</td>
+<td style="text-align: left;">Maximum 1 higher in each round. Lower: no limit, 1 G for each level.</td>
+</tr>
+<tr>
+<td style="text-align: left;">G</td>
+<td style="text-align: left;">9. From 7 G to 9 G, you have a Greyout: you cannot increase your Vector. Above 9 G, you have a Blackout.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Stack</td>
+<td style="text-align: left;">3 tiles</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rides</td>
+<td style="text-align: left;">2 in each round</td>
+</tr>
+<tr>
+<td style="text-align: left;">Action Cards</td>
+<td style="text-align: left;">1 in each round, each card 1 time in each race</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dead-stick_1">DEAD STICK</h2>
+<ol>
+<li>Make the steps that remain, straight ahead.</li>
+<li>In the next round, make 2 steps straight ahead.</li>
+<li>If your next hex is blocked, bounce: turn two sides to the free side, or three sides to fly back.</li>
+<li>Then set your G die to 0 and your Vector die to 1.</li>
+</ol>
+<h2 id="coast_1">COAST</h2>
+<ol>
+<li>Say it after the counters are shown. Your new Vector must not be higher than your old Vector.</li>
+<li>Use only straight tiles.</li>
+<li>After a collision, compare. If your G is higher than your Vector, the Coast stops.</li>
+<li>End of the round: your Vector goes down by 1. If the Coast did not stop, your G goes to 0.</li>
+</ol>
+<h2 id="red-mist_1">RED MIST</h2>
+<ol>
+<li>At V6 with an empty counter, make 6 steps straight ahead.</li>
+<li>Then you are a Dead Stick until the race ends. Make 5 steps straight ahead in each round, and bounce.</li>
+</ol>
+<hr>
+<p><small>A <a href="https://madsomeness.de">madsomeness</a> game. It shares the <a href="https://madsomeness.de/impressum">madsomeness Impressum</a>.</small></p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>g0 Hex Race</title>
+<meta name="description" content="An anti-gravity racing board game for 2 to 6 players. Lay a tile, fly it, and follow or cross your rivals. No dice rolls, no weapons, no damage.">
+<meta name="theme-color" content="#14101C">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--lattice)}
+.grid{display:grid;gap:4px;margin-bottom:4px}
+.p{padding:clamp(24px,3.2vw,48px) var(--pad)}
+.paper{background:var(--paper)}
+.p h2{font-size:clamp(32px,4.5vw,72px);line-height:1.02}
+.p p:last-child{margin-bottom:0}
+.ink a:focus-visible,.ink button:focus-visible{outline-color:var(--mint)}
+.button,.tag,.on{--cut:12px;background:linear-gradient(-45deg,transparent calc(var(--cut)*.71),var(--b,var(--pink)) 0)}
+.button:hover{--b:var(--mint);background:linear-gradient(-45deg,transparent calc(var(--cut)*.71),var(--b) 0)}
+.mint .button{--b:var(--ink);color:var(--mint)}.mint .button:hover{--b:var(--pink);color:var(--ink)}
+
+/* top */
+.top{grid-template-columns:auto minmax(0,1fr)}
+.top .logo{display:block;padding:16px 30px 16px var(--pad)}
+.top img{width:clamp(110px,10vw,150px);height:auto}
+.top nav{display:flex;justify-content:flex-end;align-items:stretch;gap:4px;background:var(--ink)}
+.top nav a{display:flex;align-items:flex-end;padding:16px clamp(12px,2vw,28px);text-decoration:none;font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:-.01em;border-left:4px solid var(--lattice)}
+.top nav a:hover{background:var(--mint);color:var(--ink)}
+.top nav a:last-child{background:var(--pink);color:var(--ink)}
+.top nav a:last-child:hover{background:var(--mint)}
+.top nav a:focus-visible{outline-offset:-6px}
+.hero{grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr)}
+.hero h1{font-size:clamp(46px,min(9.4vw,16vh),170px);line-height:.95}
+.hero .p{padding-top:clamp(22px,2.6vw,40px);padding-bottom:clamp(24px,2.8vw,42px)}
+.lead{display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.lead p{font-size:clamp(17px,1.35vw,21px);line-height:1.4}
+.lead .go{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.lead .go a:last-child{padding:.7em 0}
+
+/* the round */
+#round{margin-bottom:4px}
+#stage{position:relative}
+#scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#scroll::-webkit-scrollbar{display:none}
+#field{position:relative;width:100%;max-width:1360px;min-width:920px;margin:0 auto}
+#field svg{width:100%}
+#ring{position:absolute;inset:0;pointer-events:none}
+#ring polygon{fill:none;stroke:var(--paper);stroke-width:.055}
+#tags{position:absolute;inset:0;pointer-events:none}
+.piece.new{animation:drop .32s cubic-bezier(.2,.8,.3,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-.55px)}}
+.tag{--cut:9px;--b:var(--c);position:absolute;pointer-events:auto;transform:translate(-50%,calc(-100% - 10px));border:0;padding:8px 13px 7px 10px;font:400 18px/1 var(--hud);-webkit-text-stroke:.35px currentColor;white-space:nowrap;color:var(--ink);cursor:pointer;filter:drop-shadow(0 0 0 var(--ink))}
+.tag::before{content:"";position:absolute;left:50%;top:100%;width:3px;margin-left:-1.5px;height:12px;background:var(--c)}
+.tag.below{transform:translate(-50%,12px)}
+.tag.below::before{top:auto;bottom:100%}
+.tag::after{content:"";position:absolute;inset:-7px -3px}
+.tag.seen{background:var(--ink);box-shadow:inset 0 0 0 2px var(--c);color:var(--c)}
+.tag:hover,.tag[aria-expanded=true]{background:linear-gradient(-45deg,transparent 6px,var(--c) 0);box-shadow:none;color:var(--ink);z-index:2}
+#bubble{position:absolute;z-index:5;width:min(350px,calc(100vw - 24px));background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:0 0 0 2px var(--c);animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+#bubble::before{content:"";position:absolute;width:18px;height:18px;background:var(--c);transform:rotate(45deg);z-index:-1}
+#bubble[data-at=right]::before{left:-13px;top:calc(var(--tail) - 9px)}
+#bubble[data-at=left]::before{right:-13px;top:calc(var(--tail) - 9px)}
+#bubble[data-at=under]::before{top:-13px;left:calc(var(--tail) - 9px)}
+#bubble header{display:flex;justify-content:space-between;align-items:center;background:var(--c);border-bottom:4px solid var(--ink);padding-left:14px}
+#bubble h3{font-size:19px;line-height:1.1;padding:9px 0;outline:0}
+#bubble .x{flex:none;width:44px;height:44px;border:0;background:none;font:900 24px/1 Orbitron,sans-serif;color:var(--ink);cursor:pointer}
+#bubble .x:hover{background:var(--ink);color:var(--paper)}
+#bubble button:focus-visible{outline-color:var(--ink);outline-offset:2px}
+#bubble .in{padding:14px}
+#bubble p{font-size:16.5px;line-height:1.42;margin:0 0 12px}
+#bubble figure{margin:0 0 12px;width:240px}
+#bubble figcaption{display:flex;white-space:nowrap;font-family:var(--hud);font-size:15.5px;line-height:1.3;margin-top:3px}
+#bubble figcaption span{width:54%}
+#bubble dl{margin:0 0 14px;font-family:var(--hud);font-size:17px;font-variant-numeric:tabular-nums}
+#bubble dl div{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding:4px 0}
+#bubble .sum{border-top-width:3px!important}
+#bubble .sum dd{font:900 17px/1.4 Orbitron,sans-serif}
+#bubble dd{margin:0}
+#bubble .on{border:0;padding:11px 20px 11px 14px;font:900 16px/1.2 Orbitron,sans-serif;cursor:pointer;color:var(--ink)}
+#bubble .on:hover{--b:var(--mint)}
+.roundhead{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px var(--pad) 0}
+.roundhead h2{font-size:clamp(23px,2vw,32px)}
+#jump{display:flex}
+#jump button{width:28px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+#jump button::before{content:"";display:block;width:18px;height:20px;margin:auto;background:var(--lattice);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+#jump .on::before{background:var(--mint)}
+#jump button:hover::before,#jump [aria-current]::before{background:var(--pink)}
+.play{grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);border-top:4px solid var(--lattice);gap:0}
+.play>div{padding:22px var(--pad) 28px}
+.play>div+div{border-left:4px solid var(--lattice);padding-left:clamp(20px,3vw,40px)}
+#say{min-height:4.4em;font-size:clamp(18px,1.4vw,22px)}
+.ctl{display:flex;gap:12px}
+.ctl .button[disabled],#load .button[disabled]{background:none;box-shadow:inset 0 0 0 2px var(--lattice);color:#9d94ac;cursor:default}
+#back:not([disabled]){--b:var(--paper)}#back:hover:not([disabled]){--b:var(--mint)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.42em .6em .42em 0;border-bottom:1px solid currentColor;font-weight:400;vertical-align:top}
+.play th,.play td{border-color:var(--lattice)}
+th,.speed,.state,.mist,.sponsors h3+p{font-family:var(--hud);font-size:18px}
+#load p{font-size:19px}
+.play td:not(:first-child){font-family:Orbitron,sans-serif;font-weight:900;font-size:.94em}
+.play td:not(:first-child),.play th:not(:first-child){text-align:right;padding-right:0;width:4.4em}
+.chip{display:inline-block;width:.86em;height:1em;margin-right:.6em;vertical-align:-.12em;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+td.full{color:var(--pink)}
+
+/* world */
+.world{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.world h2{max-width:16ch;margin-bottom:.45em;text-wrap:initial}
+.world .pink{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.world .big{font:900 clamp(23px,2.3vw,37px)/1.16 var(--head),sans-serif;letter-spacing:-.02em}
+
+/* how it plays */
+.item{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,3fr);gap:14px clamp(20px,3vw,48px);background:var(--paper);padding:clamp(22px,2.4vw,34px) var(--pad)}
+.item h3{font-size:clamp(23px,2vw,32px)}
+.txt{columns:2;column-gap:clamp(24px,3vw,48px)}
+.txt p{max-width:58ch;break-inside:avoid}.txt p:last-of-type{margin-bottom:0}
+.item.one .txt{columns:1}
+.item.red{background:var(--pink)}
+.mist{list-style:none;margin:1.2em 0 0;padding:0;break-inside:avoid}
+.mist li{display:grid;grid-template-columns:10em 1fr;align-items:center;gap:12px;padding:4px 0}
+.mist i{display:flex;gap:3px}
+.mist b{width:22px;height:25px;background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+
+/* load */
+#load{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#load h3{font-size:clamp(23px,2vw,32px);margin-bottom:.7em}
+#load p{margin:.9em 0 0;min-height:3em}
+.vs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:520px}
+.vs button{height:48px;border:0;background:var(--lattice);color:var(--paper);font:900 17px/1 Orbitron,sans-serif;cursor:pointer}
+.vs button:hover{background:var(--paper);color:var(--ink)}
+.vs [aria-pressed=true]{background:var(--mint);color:var(--ink)}
+.gs{display:flex;gap:4px;max-width:520px;height:48px}
+.gs i{flex:1;max-width:44px;background:var(--lattice);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.gs .on{background:var(--paper)}.gs .on.grey{background:var(--pink)}
+#load .ctl{margin-top:4px;flex-wrap:wrap}
+#load .straight:not([disabled]){--b:var(--paper)}#load .straight:hover:not([disabled]){--b:var(--mint)}
+
+/* sponsors */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.sponsors{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sponsors div{padding:22px clamp(18px,2.2vw,32px) 24px}
+.sponsors div:nth-child(3n+1){padding-left:var(--pad)}
+.sponsors h3{font-size:clamp(21px,1.65vw,27px)}
+.sponsors .line{font-style:italic}
+.sponsors p{margin:.25em 0 0}.sponsors p+p{margin-top:1em}
+
+/* set */
+.set{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.set h2{margin-bottom:.45em}
+.set .pic{display:flex;align-items:center;padding:20px}
+.set .pic img{width:100%}
+.set td:nth-child(2){white-space:nowrap}
+.set td{padding:0 .6em 0 0;line-height:1.35;vertical-align:middle;height:42px}
+.set td a{display:inline-block;padding:10px 0}
+.deck{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.deck h3{font-size:clamp(26px,2.8vw,42px);margin-bottom:.5em}
+.deck .cards{display:flex;align-items:center}
+.deck img{width:100%}
+footer small{font:400 16px/1.6 var(--hud);display:block}
+footer .split{align-items:start}
+@media (max-width:960px){
+ .hero,.world,.set,.deck,.play,#load,.split{grid-template-columns:minmax(0,1fr)}
+ .play>div+div{border-left:0;border-top:4px solid var(--lattice);padding-left:var(--pad)}
+ .item{grid-template-columns:minmax(0,1fr)}.txt{columns:1}
+ .sponsors{grid-template-columns:repeat(2,minmax(0,1fr))}.sponsors div:nth-child(n){padding-left:18px}
+ .sponsors div:nth-child(2n+1){padding-left:var(--pad)}
+}
+@media (max-width:560px){
+ .top{grid-template-columns:minmax(0,1fr)}
+ .top nav{justify-content:stretch;gap:0}.top nav a{flex:1;justify-content:center;padding:13px 4px;font-size:16px;white-space:nowrap}.top nav a:first-child{border:0}
+ .hero h1{font-size:clamp(44px,15.4vw,90px)}
+ .sponsors{grid-template-columns:minmax(0,1fr)}.sponsors div:nth-child(n){padding-left:var(--pad)}
+ #jump button{width:22px}#jump button::before{width:14px;height:16px}
+ .set td,.set th{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="grid top">
+  <a class="logo ink" href="index.html"><img src="assets/logo-null.svg" alt="g0, say g null" width="210" height="153"></a>
+  <nav class="ink" aria-label="Main"><a href="#how">How it plays</a><a href="#set">The set</a><a href="rules.html">Rulebook</a></nav>
+</header>
+<main>
+<section class="grid hero">
+  <div class="p paper on-light"><h1>You build the line you fly.</h1></div>
+  <div class="p ink lead">
+    <p>g0 Hex Race is an anti-gravity racing board game for 2 to 6 players. Lay a tile, put your frame on it, and follow or cross the line of a rival. There are no dice rolls, no weapons and no damage.</p>
+    <div class="go"><a class="button" href="rules.html">Read the rules</a><a href="#set">Print your own set</a></div>
+  </div>
+</section>
+
+<section id="round" class="ink" aria-labelledby="round-h">
+  <div class="roundhead"><h2 id="round-h">One round</h2><div id="jump" role="group" aria-label="Steps of the round"></div></div>
+  <div id="stage">
+    <div id="scroll"><div id="field">
+      <svg id="board" viewBox="-.62 -1.12 10.24 3.42" role="img" aria-label="Four frames on a hexagonal track. The labels and the text below describe each step."></svg>
+      <svg id="ring" viewBox="-.62 -1.12 10.24 3.42" aria-hidden="true"></svg>
+      <div id="tags" role="group" aria-label="Events in this step"></div>
+    </div></div>
+    <div id="bubble" role="region" aria-label="Explanation" hidden></div>
+  </div>
+  <div class="grid play">
+    <div>
+      <p id="say" aria-live="polite">Four pilots lay their tiles in turns. White flies past Pink in the Slipstream, Mint takes the Boost, and Blue pushes Pink at the end. Turn on JavaScript to see each step.</p>
+      <div class="ctl"><button class="button" id="back" type="button" disabled>Back</button><button class="button" id="next" type="button">Next step</button></div>
+    </div>
+    <div><table>
+      <thead><tr><th scope="col">Pilot</th><th scope="col">Vector</th><th scope="col">Steps</th><th scope="col">G</th></tr></thead>
+      <tbody id="dash"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="grid world on-light">
+  <div class="p paper"><h2>The world did not end; there was no money to be made in the end.</h2>
+    <p>What happened instead is that the corps outlived the states, the states outlived the idea of states, and then nothing really changed except the letterhead.</p>
+    <p>Into this, somebody invented the Null Point Tech: zero gravity. The Boards saw what the Colosseum did for Rome and updated the formula.</p></div>
+  <div class="p pink"><p class="big">Nobody is supposed to die in g0. The insurance premiums alone guarantee the Boards pay attention.</p>
+    <p>But a cockpit painted red, perfectly lit; that is what really pulls the numbers.</p></div>
+</section>
+
+<section class="grid on-light" id="how">
+  <div class="p ink"><h2>Speed you have to spend</h2></div>
+  <div class="item one"><h3>Vector</h3><div class="txt">
+    <p>Everybody picks a speed in secret and shows it at the same time. Your Vector is the number of steps you must make this round. You can go up by one each round. You can brake as hard as you like, but every level down costs 1 G.</p></div></div>
+<div class="item"><h3>Follow or cross</h3><div class="txt">
+    <p>Each step is one tile with your frame on top. If a rival was there before you, compare the lines. The same line is a Follow, and even a tight curve costs 1 G at most.</p>
+    <p>A different line is a Cross. You cut through the Null Field their frame left behind. The two fields go out of phase; that costs more G, but it throws you forward and the step is free. That is a Ride. The leader has nobody to ride. Everybody behind does.</p>
+    <p>If you had a Ride this round, your core still holds a small extra charge. Use it for a Slipstream: for 1 G you jump past the frame in front of you, two hexes in one step. Or you just push it out of the way.</p></div></div>
+<div class="item"><h3>Load</h3><div class="txt">
+    <p>Curves cost G, and fast curves cost more. Two straights in a row take 1 G off. Up to 6 G you are fine. From 7 to 9 G you grey out and cannot speed up. Above 9 G you black out: your frame is a Dead Stick until the end of the next round. It flies straight on, pushes whoever is in the way and bounces off the Walls.</p>
+    <p>Or you coast: drive off, only straights, and everybody knows it. At the end your G drops to zero and you lose one level of speed. If somebody rams you and your G goes above your Vector, the Coast is gone and you keep the load.</p></div></div>
+
+  <div class="grid ink" id="load" style="margin:0">
+    <div class="p"><h3>Try the load</h3><div class="vs" role="group" aria-label="Vector"></div><p class="speed"></p></div>
+    <div class="p"><h3>Your G</h3><div class="gs" aria-hidden="true"></div><p class="state" aria-live="polite"></p>
+      <div class="ctl"><button type="button" class="button curve">Fly a curve</button><button type="button" class="button straight">Fly two straights</button></div></div>
+  </div>
+  <div class="item"><h3>No fixed finish</h3><div class="txt">
+    <p>The track comes from a deck of cards. Only the section you fly in and the next one are on the table, with one more card as a preview. A new section comes when the last pilot leaves the old one. If somebody reaches the end first, the pilots at the back get a tow.</p>
+    <p>Halfway through comes a card that says Finish in Sight. From then on, every new card can be the finish. When it comes, there is one last round, and the frame in front wins.</p></div></div>
+<div class="item red"><h3>Red Mist</h3><div class="txt">
+    <p>The last thing you do in a race. At V6, after your last step, you take the limiter off and fly six more hexes straight ahead. All the power of the dampeners goes to the drive: Mach 1 to almost Mach 3 in a fifth of a second, 280 g with nothing in between. What is left of you is a fine red mist on the inside of the canopy.</p>
+    <p>Your frame holds its line until the race is over. Nobody steers it; it coasts, faster than any living pilot has ever flown, until the field frays and it drops out of supersonic. After that it does five hexes a round and bounces off everything that does not move. If it crosses first, you win.</p>
+    <ul class="mist" aria-label="Length of the Red Mist push">
+      <li>Red Mist<i aria-label="6 steps"><b></b><b></b><b></b><b></b><b></b><b></b></i></li>
+      <li>Every round after<i aria-label="5 steps"><b></b><b></b><b></b><b></b><b></b></i></li>
+    </ul></div></div>
+<div class="item one"><h3>Boosters</h3><div class="txt">
+    <p>There are also special tiles and new actions for the game. They come in boosters, of course. The group opens one after a race, and everybody gets the same.</p></div></div>
+
+</section>
+
+<section class="on-light">
+  <div class="grid"><div class="p ink split"><h2>Your sponsor pays for one trick</h2>
+    <p>You get one random branded Action Card for the race, in addition to your Unbranded card, which removes 1 G. If you like, draft the sponsors before the race.</p></div></div>
+  <div class="grid sponsors">
+    <div class="pink"><h3>Asmus Sprenger SE</h3><p>News and surveillance</p><p class="line">It does not report the crash; it schedules it.</p><p>Look at the counter of one rival before the counters are shown. Then you can change yours.</p></div><div class="paper"><h3>Cheonha Group</h3><p>All other things</p><p class="line">One heaven, one family, one payroll.</p><p>Make one more step immediately after your step.</p></div><div class="mint"><h3>Placid <span lang="zh-Hans">老二</span></h3><p>Medicine</p><p class="line">It keeps the blood where the money is. You signed for it.</p><p>Remove 3 G.</p></div><div class="paper"><h3>Mektoub Assurances</h3><p>Insurance</p><p class="line">It was written; in the small print.</p><p>You are done for this round. You get no G for the steps that remain.</p></div><div class="ink"><h3>Sarab Energy</h3><p>Energy</p><p class="line">The city is a mirage. The power bill is real.</p><p>Make one more step when your counter is empty.</p></div><div class="paper"><h3>Haraka Freight</h3><p>Logistics</p><p class="line">Hurry has no blessing. It has a deadline.</p><p>One Cross costs no G.</p></div>
+  </div>
+</section>
+
+<section id="set" class="on-light">
+  <div class="grid set">
+    <div class="p mint"><h2>Print your own set</h2>
+      <table>
+        <thead><tr><th scope="col">Part</th><th scope="col">You need</th><th scope="col">Download</th></tr></thead>
+        <tbody>
+          <tr><td>Frame</td><td>1 per pilot</td><td><a href="stl/g0-hex_frame.stl" download>STL, 632 KB</a></td></tr>
+          <tr><td>Straight tile</td><td>8 per pilot</td><td><a href="stl/g0-hex_straight.stl" download>STL, 62 KB</a></td></tr>
+          <tr><td>Curve tile</td><td>3 per pilot</td><td><a href="stl/g0-hex_curve.stl" download>STL, 85 KB</a></td></tr>
+          <tr><td>Start tile</td><td>1 per pilot</td><td><a href="stl/g0-hex_start.stl" download>STL, 151 KB</a></td></tr>
+          <tr><td>Track cluster, 19 hexes</td><td>12</td><td><a href="stl/g0-hex_cluster-19.stl" download>STL, 1.7 MB</a></td></tr>
+          <tr><td>Wall</td><td>10</td><td><a href="stl/g0-hex_wall.stl" download>STL, 134 KB</a></td></tr>
+          <tr><td>Boost, Drag, Charge Pad</td><td>3 of each</td><td><a href="stl/g0-hex_boost.stl" download>Boost</a>, <a href="stl/g0-hex_drag.stl" download>Drag</a>, <a href="stl/g0-hex_charge-pad.stl" download>Charge Pad</a></td></tr>
+          <tr><td>Power-up, optional</td><td>2</td><td><a href="stl/g0-hex_power-up.stl" download>STL, 149 KB</a></td></tr>
+        </tbody>
+      </table></div>
+    <div class="grid" style="margin:0;grid-template-rows:1fr auto">
+      <div class="ink pic"><img src="assets/set-19.webp" width="1576" height="900" alt="Two track clusters with 19 hexes each. The mint line goes over the pink line. Start tiles show the outline of a frame, two white Walls make the track narrow, and four colored tokens with symbols mark the events."></div>
+      <div class="p paper"><p>Every tile has the same tapered foot. It drops into the open track clusters and into the rim of the tile below. Frames have no rim, so a frame is always on top. A cluster is 160 x 142 mm and fits on small printers.</p>
+        <p>Each pilot also needs three dice, never rolled: two with six sides for Vector and steps, one with ten sides for G. For the race order, use any marker. The Action Cards have no print file yet; their text is in the rulebook.</p></div>
+    </div>
+  </div>
+  <div class="grid deck">
+    <div class="p paper"><h3>The track is a deck</h3>
+      <p>Each card shows how to build the next section. Shuffle them and make five stacks. Mix the finish into one, put Finish in Sight on top, and another stack on top of that. The other three go away unseen. That is your racetrack.</p>
+      <p>There are 25 sections from a short Runway to an Arena with a full lap around the center. Walls make the track narrow. A Boost has a direction: it gives you one more step and turns your nose toward its arrow.</p>
+      <p><a class="button" href="assets/track-deck.pdf" download="g0-hex_track-deck.pdf">Download the deck</a></p>
+      <p>PDF, three A4 sheets, 27 cards with backs. Print at 100 % on two sides and turn on the long edge.</p></div>
+    <div class="p ink cards"><img src="assets/cards.svg" width="252" height="128" alt="Five cards of the track deck: a card back, Needle, Left Hairpin, Arena and Snake. Each card shows the clusters, the entry, the exit and the events."></div>
+  </div>
+</section>
+</main>
+<footer class="p paper on-light"><div class="split"><div><h3 style="font-size:26px;margin-bottom:.6em">Where it stands</h3>    <p>g0 Hex Race is a playtest draft. The core rules were tuned mostly by goldfishing; very few have raced it at a table yet. The printable parts have only been printed by me.</p>
+    <p><a href="rules.html">Read the rulebook</a> or <a href="#set">download the STL files and the track deck</a>.</p>
+    </div><small>A <a href="https://madsomeness.de">madsomeness</a> game. It shares the <a href="https://madsomeness.de/impressum">madsomeness Impressum</a>.<br>Fonts under the SIL Open Font License 1.1: Karrik and Résistance (Velvetyne), Orbitron (Matt McInerney), Inter Display (Rasmus Andersson), Noto Sans SC (Google, Adobe). 3270 by Ricardo Banffy, <a href="assets/3270-LICENSE.txt">license</a>.</small></div></footer>
+<script src="round.js"></script>
+</body>
+</html>

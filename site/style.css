@@ -1,0 +1,33 @@
+/* The two characters in the name of the sponsor Placid. A range of its own, so all other text keeps its font. */
+@font-face{font-family:Orbitron;font-weight:800 900;font-display:swap;unicode-range:U+8001,U+4E8C;src:url(assets/NotoSansSC-Placid.woff2) format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:900;font-display:swap;unicode-range:U+8001,U+4E8C;src:url(assets/NotoSansSC-Placid.woff2) format("woff2")}
+@font-face{font-family:Karrik;font-weight:400;font-display:swap;unicode-range:U+8001,U+4E8C;src:url(assets/NotoSansSC-Placid.woff2) format("woff2")}
+@font-face{font-family:Resistance;font-weight:100 900;font-display:swap;src:url(assets/Resistance-g0.woff2) format("woff2")}
+@font-face{font-family:Orbitron;font-weight:800 900;font-display:swap;size-adjust:88%;src:url(assets/Orbitron-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:900;font-display:swap;src:url(assets/InterDisplay-Black.woff2) format("woff2")}
+@font-face{font-family:"3270";font-display:swap;src:url(assets/3270.woff2) format("woff2")}
+@font-face{font-family:Karrik;font-display:swap;src:url(assets/Karrik-Regular.woff2) format("woff2")}
+@font-face{font-family:Karrik;font-style:italic;font-display:swap;src:url(assets/Karrik-Italic.woff2) format("woff2")}
+/* Same roles as in the Godot game: Orbitron for all large type and buttons, 3270 for all small labels.
+   For headlines in Résistance, set --head to Resistance. */
+:root{--head:Orbitron;--hud:"3270",monospace;--pink:#FF3388;--mint:#96FFE1;--ink:#14101C;--paper:#F7F5EF;--lattice:#4a4256;--pad:clamp(18px,4vw,56px);--gutter:clamp(190px,24vw,330px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 clamp(17px,1.15vw,20px)/1.5 Karrik,system-ui,sans-serif;font-feature-settings:"zero","kern"}
+h1,h2,h3{font-family:var(--head),sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1;margin:0;text-wrap:balance;font-synthesis:none}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.on-light a:focus-visible{outline-color:var(--ink)}
+img,svg{max-width:100%;height:auto;display:block}
+strong{font-weight:400;font-family:"Inter Display",system-ui,sans-serif;font-weight:900;font-size:.94em;letter-spacing:-.01em}
+.band{padding:clamp(48px,7vw,104px) var(--pad)}
+.ink{background:var(--ink);color:var(--paper)}
+.pink{background:var(--pink)}
+.mint{background:var(--mint)}
+.button{display:inline-block;background:var(--pink);color:var(--ink);font-family:Orbitron,sans-serif;font-weight:900;font-size:1.05em;padding:.7em 1.1em;text-decoration:none;border:0;cursor:pointer}
+.button:hover{background:var(--mint)}
+.row{display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);gap:clamp(18px,3vw,48px);border-top:6px solid currentColor;padding:20px 0 clamp(36px,4vw,60px)}
+.row h3{font-size:clamp(22px,2vw,30px);line-height:1.05}
+@media (max-width:760px){.row{grid-template-columns:1fr;gap:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
